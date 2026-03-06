@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Наурыз - Аруларға арнау</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --light-pink: #fff0f3;
+            --text-dark: #333;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light-pink);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Гүлдер анимациясы */
+        .flower-bg {
+            position: fixed;
+            top: -50px;
+            font-size: 25px;
+            z-index: 1000;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        section {
+            display: none; /* Басында бәрі жабық */
+            min-height: 100vh;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            box-sizing: border-box;
+        }
+
+        .active { display: flex; animation: fadeIn 1s ease-in; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h1 { font-size: 3rem; color: var(--pink); margin-bottom: 20px; }
+        p { font-size: 1.2rem; max-width: 800px; line-height: 1.8; }
+
+        .btn {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: scale(1.05); background: #ff758f; }
+
+        /* Фото стилдері */
+        .main-photo {
+            width: 90%;
+            max-width: 700px;
+            height: auto;
+            border: 15px solid white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .collage {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 30px 0;
+        }
+
+        .collage img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 5px solid white;
+        }
+
+        /* Музыка батырмасы (көрінбейді, бірақ жұмыс істейді) */
+        #bg-music { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="myAudio" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Браузеріңіз музыканы қолдамайды.
+    </audio>
+
+    <section id="step1" class="active">
+        <h1>8 Наурыз мерекесімен! 🌷</h1>
+        <p>Сыныбымыздың сүйікті қыздары, сендерге арналған кішігірім сыйымызды қабыл алыңдар.</p>
+        <button class="btn" onclick="startApp()">Көру үшін бас ✨</button>
+    </section>
+
+    <section id="step2">
+        <h1>Сендер ең сұлусыңдар!</h1>
+        <img src="main_photo.jpg" alt="Басты фото" class="main-photo">
+        <div style="background: white; padding: 25px; border-radius: 20px; max-width: 750px;">
+            <p>Құрметті біздің сыныптың сұлу да ақылды қыздары! 🌷
+Сіздерді көктемнің ең әдемі мерекесі — 8 наурыз Халықаралық әйелдер күнімен шын жүректен құттықтаймыз!
+Бұл күн — нәзіктік пен мейірімнің, сұлулық пен жылулықтың мерекесі. Сіздер біздің сыныптың көркі ғана емес, сонымен бірге көңіл-күйімізді көтеріп жүретін, әр күнімізді жарқын ететін жандарсыздар. Әрқайсыңыз ерекше, талантты, ақылды әрі мейірімдісіздер. Сіздердің күлімсіреген жүздеріңіз сыныпқа қуаныш сыйлап, достығымызды одан әрі нығайтады.
+Бүгінгі мереке сіздерге тек қуаныш, шаттық және жақсы көңіл-күй әкелсін! Армандарыңыз асқақ болып, алға қойған мақсаттарыңыздың бәрі орындалсын. Әрқашан өмір жолдарыңыз жарық, жүректеріңіз бақытқа толы болсын. Болашақта үлкен жетістіктерге жетіп, өз армандарыңызды жүзеге асыратын мықты тұлғалар болуларыңызға тілектеспіз.
+Сіздер әрдайым әдемі болып, бақытты өмір сүріп, айналаңызға мейірім мен жылулық сыйлап жүре беріңіздер. Біздің сыныптың ең керемет, ең тамаша қыздары болғандарыңыз үшін рахмет!
+8 наурыз мерекесі құтты болсын! Бақыт, денсаулық, махаббат және шексіз қуаныш тілейміз! 🌸</p>
+        </div>
+        <button class="btn" onclick="showStep(3)">Тағы да... 👇</button>
+    </section>
+
+    <section id="step3">
+        <h1>Біздің қыздар — біздің мақтанышымыз 📸</h1>
+        <div class="collage">
+            <img src="photo1.jpg" alt="Фото 1">
+            <img src="photo2.jpg" alt="Фото 2">
+            <img src="photo3.jpg" alt="Фото 3">
+            <img src="photo4.jpg" alt="Фото 4">
+            <img src="photo5.jpg" alt="Фото 5">
+        </div>
+        <p>Сыныбымыздың әр күні сендермен қызықты! Бақытты болыңдар!</p>
+        <button class="btn" onclick="location.reload()">Басына қайту 🔄</button>
+    </section>
+
+    <script>
+        const audio = document.getElementById("myAudio");
+
+        function startApp() {
+            // Музыканы қосу (қолданушы батырманы басқанда ғана рұқсат етіледі)
+            audio.play();
+            showStep(2);
+        }
+
+        function showStep(n) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + n).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Фондағы гүлдер
+        function createFlower() {
+            const f = document.createElement('div');
+            f.className = 'flower-bg';
+            f.innerHTML = ['🌸', '🌷', '🌹', '🌺'][Math.floor(Math.random() * 4)];
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 5000);
+        }
+        setInterval(createFlower, 300);
+    </script>
+</body>
+</html>
